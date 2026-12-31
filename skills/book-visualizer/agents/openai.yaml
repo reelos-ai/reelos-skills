@@ -1,0 +1,4 @@
+interface:
+  display_name: "Book Visualizer 拆书成图"
+  short_description: "Turn a book into one storyline, line-mesh figures, a web page and a poster"
+  default_prompt: "Use $book-visualizer to 拆这本书：【文件路径】，给【谁】看。"

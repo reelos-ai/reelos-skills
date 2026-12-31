@@ -34,6 +34,7 @@ ReelOS Skills 是一组可复用的 Codex skills，用于中文内容生产、�
 | `reelos-creative-15s` | 你想基于一张图或创意 brief 生成 ReelOS 品牌化 15 秒创意视频脚本。 | 品牌向镜头脚本、旁白节奏、BGM 和声音设计建议 |
 | `tech-research-report` | 你想把长篇科技或行业分析做成精致的自包含研究报告页面。 | HTML 研究报告、数据可视化章节、对比面板、导出/打印控件 |
 | `pdf-book-accelerator` | 你想快速浏览、总结、学习或提取 PDF 书籍知识。 | 章节笔记、摘要、行动清单、复习卡片 |
+| `book-visualizer` | 你想把一本书、长文或演讲提炼成一条主线，每条道理配一张图、一段话、一句金句。 | 自包含图文网页、可转发长图（SVG/PNG）、可编辑的单张 SVG |
 
 ## 推荐安装顺序
 
@@ -119,6 +120,14 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
   --path skills/tech-research-report
 ```
 
+安装拆书成图：
+
+```bash
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo reelos-ai/reelos-skills \
+  --path skills/book-visualizer
+```
+
 ## 一次安装多个 Skills
 
 ```bash
@@ -134,7 +143,8 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
     skills/reelos-editorial-line-system \
     skills/reelos-jinghuan-illustrations \
     skills/reelos-creative-15s \
-    skills/tech-research-report
+    skills/tech-research-report \
+    skills/book-visualizer
 ```
 
 从指定分支或 tag 安装：
