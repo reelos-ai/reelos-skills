@@ -24,7 +24,7 @@ Use this skill as an independent production lane that can be installed into any 
 
 - Treat the current working directory as the project root unless the user gives another path.
 - Discover the host project before editing: inspect `package.json`, Remotion entry files, `src/Root.tsx` or equivalent composition registry, `public/`, `scripts/`, and any local docs.
-- Do not depend on `/Users/netseek/Documents/Voice2Video`, MoneyPrinterTurbo, or any other fixed local path.
+- Do not depend on a MoneyPrinterTurbo checkout or any other fixed local path.
 - If expected helper scripts do not exist, create small project-local equivalents instead of assuming a specific repository layout.
 - If the host project is not a Remotion project, first add or ask for the minimum Remotion scaffold needed for rendering.
 - Keep reusable workflow knowledge inside this skill; keep generated video assets, scripts, timings, and outputs inside the host project.
@@ -79,7 +79,7 @@ Use this skill as an independent production lane that can be installed into any 
 - Default FPS: `30`.
 - Default horizontal size: `1920x1080`.
 - Default vertical size: `1080x1920`.
-- Recommended ReelOS TTS voice when the user does not specify another voice: `clone_20260518_060330_483432`.
+- TTS voice when the user does not specify one: read `GIGGLE_VOICE_ID` from the environment; if it is not set, list the available voices and ask. Do not write cloned-voice IDs into code or docs.
 - Recommended subtitle strategy: use clear karaoke/typewriter as the base, then selectively add kinetic flash, cinematic quote, editorial, or impact modes. See `references/subtitle-style-system.md`.
 - Recommended material principle: background videos/images carry the picture; MG should not replace real material unless the subject is abstract or brand/diagram-heavy.
 - Recommended Lottie/GSAP principle: use Lottie JSON for portable loopable assets, and use GSAP timelines as design blueprints that are converted into Remotion frame math for final rendering.

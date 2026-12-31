@@ -55,6 +55,7 @@ bash scripts/make.sh examples/agent_ambition.py /tmp/book-visualizer-demo
 
 ## 使用时请注意
 
+- 内容文件（`.py`）是程序，构建时会直接运行。别人发来的，先看过再构建。
 - 请只拆你有权使用的材料。成品用自己的话写，不要整段搬原文；公开发布前，自己再判断一次版权。
 - 金句是提炼，不是作者原话，页脚会注明。
 - `assets/fonts/` 里的三个字体用 SIL Open Font License 1.1，全文见 [`LICENSE.txt`](assets/fonts/LICENSE.txt)。
