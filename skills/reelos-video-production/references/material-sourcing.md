@@ -109,7 +109,7 @@ API/页面 URL：
 
 可参考 MoneyPrinterTurbo 的素材检索思路，但不要直接耦合它的代码：
 
-- Pexels：`/Users/netseek/Documents/MoneyPrint/MoneyPrinterTurbo/app/services/material.py`
+- Pexels：MoneyPrinterTurbo 仓库中的 `app/services/material.py`
 - Pixabay：同文件 `search_videos_pixabay`
 - Coverr：同文件 `search_videos_coverr`
 

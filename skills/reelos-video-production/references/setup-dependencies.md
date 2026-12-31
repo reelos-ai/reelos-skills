@@ -100,7 +100,7 @@ gh auth setup-git
 进入视频项目目录，例如：
 
 ```bash
-cd "/Users/netseek/Documents/vibe remotion/vibe-motion"
+cd "你的 Remotion 项目文件夹"
 ```
 
 安装项目依赖：
@@ -160,13 +160,13 @@ source ~/.zshrc
 test -n "$GIGGLE_API_KEY" && echo "GIGGLE_API_KEY is set"
 ```
 
-默认使用用户指定 voice id。当前流程里常用 voice id 示例：
+默认使用用户指定的 voice id。常用的一个可以放进环境变量：
 
-```text
-clone_20260518_060330_483432
+```bash
+export GIGGLE_VOICE_ID="你的 voice id"
 ```
 
-voice id 可以写在生成脚本配置里，API key 不可以写进脚本。
+官方音色的 voice id 可以写在生成脚本配置里。克隆声音的 voice id 和 API key 一样，不写进脚本和仓库。
 
 ## 4.1 可选：配置主题素材 API
 
@@ -315,7 +315,7 @@ gh auth setup-git
 ```
 
 ```bash
-cd "/Users/netseek/Documents/vibe remotion/vibe-motion"
+cd "你的 Remotion 项目文件夹"
 npm install
 test -n "$GIGGLE_API_KEY" && echo "GIGGLE_API_KEY is set"
 ```
@@ -348,7 +348,7 @@ ffprobe -version
 ```
 
 ```bash
-cd "/Users/netseek/Documents/vibe remotion/vibe-motion"
+cd "你的 Remotion 项目文件夹"
 npm exec tsc -- --noEmit
 npm run dev
 ```
