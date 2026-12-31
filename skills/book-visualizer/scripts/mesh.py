@@ -1,5 +1,5 @@
 """Line-mesh kit. A small picture is 360 x 240, a lead 360 x ~245 or 720 x ~290. Orange sphere = you / the point to watch; concentric rings = the goal; blue lines = the forces around it; grey = what does not work."""
-import math, random, re
+import html, math, random, re
 W, H = 360, 240
 PAPER = dict(ln="#1440d8", l2="#6f8bea", gy="#9aa3b6", ink="#101b30", mut="#5b667e", org="#f4511e", bg="#f8f8f3")
 PANEL = dict(ln="#dfe7ff", l2="#a9bdff", gy="#7f98f0", ink="#ffffff", mut="#dbe4ff", org="#ff8a57", bg="#123cca")
@@ -44,7 +44,7 @@ class Pic:
     def arrow(s, P, c="org", t=3, dash=None, k=10):
         (a, b), (x, y) = P[-2], P[-1]; g = math.atan2(y - b, x - a); Q = P[:-1] + [(x - k * .7 * math.cos(g), y - k * .7 * math.sin(g))]; s.lines([Q], c, t, 1, dash, poly=len(P) < 3); s.head(x, y, math.degrees(g), c, k)
     def plus(s, *P, c="ln", k=4): s.add(f'<g class="{c} t2">' + "".join(f'<path d="M{num(x - k)} {num(y)}h{2 * k}M{num(x)} {num(y - k)}v{2 * k}"/>' for x, y in P) + "</g>")
-    def text(s, x, y, v, c="ink", a="middle", cls="", halo=False): s.add(f'<text x="{num(x)}" y="{num(y)}" text-anchor="{a}" class="f-{c} {cls}{" sm" if s.lead and not cls else ""}{" halo" if halo else ""}">{v}</text>')
+    def text(s, x, y, v, c="ink", a="middle", cls="", halo=False): s.add(f'<text x="{num(x)}" y="{num(y)}" text-anchor="{a}" class="f-{c} {cls}{" sm" if s.lead and not cls else ""}{" halo" if halo else ""}">{html.escape(str(v), False)}</text>')
     # ---- forms
     def globe(s, x, y, r, n=9, m=7, tilt=.35, c="ln", t=1, op=.75, dash=None, rot=0):
         ct, st = math.cos(tilt), math.sin(tilt); pj = lambda f, l: (x + r * math.cos(f) * math.sin(l), y + r * (math.sin(f) * ct - math.cos(f) * math.cos(l) * st)); L = []
@@ -81,7 +81,7 @@ class Pic:
     def ground(s, y, a=14, b=346, c="gy"): s.line((a, y), (b, y), c=c)
     def out(s, title, theme=None):
         """theme=None: markup for a web page, colours come from CSS variables. theme=PAPER...: a file that stands alone, plain colours, opens in Figma or Illustrator too."""
-        inner = "".join(s.o); head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" class="pic" role="img" aria-label="{title}">'
+        inner = "".join(s.o); head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" class="pic" role="img" aria-label="{html.escape(title)}">'
         if theme is None: return head + inner + "</svg>"
         return head.replace(' class="pic"', "") + f'<defs>{DEFS}</defs><rect width="{s.w}" height="{s.h}" fill="{theme["bg"]}"/>' + s.raw(theme) + "</svg>"
     def raw(s, theme, k=1, ts=1, tk=1):
