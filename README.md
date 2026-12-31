@@ -34,6 +34,7 @@ Use this repo when you want Codex to handle repeatable ReelOS workflows with sta
 | `reelos-creative-15s` | You want a ReelOS-branded 15-second creative video script from one image or creative brief. | Brand-forward shot script, voiceover beats, BGM and sound design guidance |
 | `tech-research-report` | You want to turn a long tech or industry analysis into a polished self-contained research report page. | HTML research report, data-viz sections, comparison panels, export/print controls |
 | `pdf-book-accelerator` | You want to skim, summarize, study, or extract knowledge from a PDF book. | Chapter notes, summaries, action lists, review cards |
+| `book-visualizer` | You want to turn a book, long article, or talk into one storyline with a figure, a short paragraph, and a takeaway line per idea. | Self-contained illustrated HTML page, long poster (SVG/PNG), editable SVG figures |
 
 ## Recommended Install Order
 
@@ -119,6 +120,14 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
   --path skills/tech-research-report
 ```
 
+Install the book visualizer:
+
+```bash
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo reelos-ai/reelos-skills \
+  --path skills/book-visualizer
+```
+
 Install multiple skills at once:
 
 ```bash
@@ -134,7 +143,8 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
     skills/reelos-editorial-line-system \
     skills/reelos-jinghuan-illustrations \
     skills/reelos-creative-15s \
-    skills/tech-research-report
+    skills/tech-research-report \
+    skills/book-visualizer
 ```
 
 Install from a specific branch or tag:
@@ -386,12 +396,20 @@ Use $pdf-book-accelerator.
 帮我把这本 PDF 拆成章节摘要、关键问题、行动清单和复习卡片。
 ```
 
+Book to illustrated page and poster:
+
+```text
+Use $book-visualizer.
+拆这本书：【文件路径】，给【谁】看。
+```
+
 ## Repository Layout
 
 ```text
 reelos-skills/
 ├── README.md
 ├── skills/
+│   ├── book-visualizer/
 │   ├── koubo-shengao-yuan/
 │   ├── pdf-book-accelerator/
 │   ├── reelos-design-taste/
